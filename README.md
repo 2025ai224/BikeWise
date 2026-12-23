@@ -107,4 +107,6 @@ Run from the project folder, in this order:
 | `src/scene.py` | Draws the street picture for the dashboard |
 | `src/predict_page.py` | Bike Demand page of the dashboard |
 | `src/performance_page.py` | Model Performance page of the dashboard |
+| `src/viva_choices.py` | What we used, why, and why not another option |
+| `src/viva_page.py` | Viva page: code and live demos |
 | `app.py` | Streamlit dashboard |

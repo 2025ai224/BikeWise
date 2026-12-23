@@ -1,4 +1,5 @@
 import json
+import re
 from pathlib import Path
 
 import pandas as pd
@@ -19,6 +20,13 @@ LOSS_PLOT_PATH = ARTIFACTS / "plots" / "training_loss.png"
 
 GREEN = "#2FA08A"
 GOLD = "#D98A1C"
+
+
+def find(file_name, pattern):
+    """Read one value from a project file, so nothing is typed by hand here."""
+
+    text = (PROJECT_FOLDER / file_name).read_text(encoding="utf-8")
+    return re.search(pattern, text).group(1)
 
 
 def read_json(path):
@@ -83,6 +91,15 @@ def show_training_tab():
 
     hidden_size = read_json(PARAMS_PATH)["hidden_size"]
 
+    # Batch size, number of inputs and split points come from the project files
+    batch = find("src/train.py", r"BATCH_SIZE = (\d+)")
+    bike_df = pd.read_csv(PROJECT_FOLDER / "data" / "processed" / "bike_processed.csv")
+    inputs = bike_df.shape[1] - 1
+
+    train_end = int(len(bike_df) * float(find("src/data_loader.py", r"train_end = int\(len\(X\) \* ([\d.]+)\)")))
+    val_end = int(len(bike_df) * float(find("src/data_loader.py", r"validation_end = int\(len\(X\) \* ([\d.]+)\)")))
+    sizes = [train_end, val_end - train_end, len(bike_df) - val_end]
+
     left, right = st.columns([3, 2], gap="large")
 
     with left:
@@ -98,24 +115,25 @@ def show_training_tab():
 
         shapes = pd.DataFrame({
             "Layer": [
-                "Input", f"Linear(12, {hidden_size})",
+                "Input", f"Linear({inputs}, {hidden_size})",
                 "ReLU", f"Linear({hidden_size}, 1)"
             ],
             "Output shape": [
-                "[64, 12]", f"[64, {hidden_size}]",
-                f"[64, {hidden_size}]", "[64, 1]"
+                f"[{batch}, {inputs}]", f"[{batch}, {hidden_size}]",
+                f"[{batch}, {hidden_size}]", f"[{batch}, 1]"
             ]
         })
         st.dataframe(shapes, hide_index=True, width="stretch")
 
-        weights = (12 * hidden_size + hidden_size) + (hidden_size + 1)
+        weights = (inputs * hidden_size + hidden_size) + (hidden_size + 1)
         st.write(f"The model has {weights:,} weights and biases.")
 
         st.subheader("Data split by time")
 
         split = pd.DataFrame({
             "Part": ["Training", "Validation", "Test"],
-            "Share": ["70%", "15%", "15%"],
+            "Records": [f"{size:,}" for size in sizes],
+            "Share": [f"{size / len(bike_df):.0%}" for size in sizes],
             "Used for": [
                 "Learning", "Choosing the best version", "Final check"
             ]
@@ -154,9 +172,22 @@ def show_tuning_tab():
         size=90, height=320
     )
 
+    # The ranges are read from src/tune.py
+    low, high, step = re.search(
+        r'"hidden_size", (\d+), (\d+), step=(\d+)',
+        (PROJECT_FOLDER / "src" / "tune.py").read_text(encoding="utf-8")
+    ).groups()
+    lr_low, lr_high = re.search(
+        r'"learning_rate", ([\d.]+), ([\d.]+), log=True',
+        (PROJECT_FOLDER / "src" / "tune.py").read_text(encoding="utf-8")
+    ).groups()
+
     ranges = pd.DataFrame({
         "Hyperparameter": ["hidden_size", "learning_rate"],
-        "Range": ["16 to 64, step 16", "0.0001 to 0.01, log scale"],
+        "Range": [
+            f"{low} to {high}, step {step}",
+            f"{lr_low} to {lr_high}, log scale"
+        ],
         "Best value": [
             str(int(best["params_hidden_size"])),
             f"{best['params_learning_rate']:.5f}"

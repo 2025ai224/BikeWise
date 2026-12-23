@@ -8,6 +8,8 @@ from src.predict_page import (
     PROJECT_FOLDER, TARGET_SCALER_PATH, load_dataset, show_predict_page
 )
 
+from src.viva_page import show_viva_page
+
 
 # Group members and registration numbers
 STUDENTS = {
@@ -17,7 +19,7 @@ STUDENTS = {
     "Talha Irshad": "2025-AI-229"
 }
 
-PAGES = ["Home", "Bike Demand", "Model Performance", "About"]
+PAGES = ["Home", "Bike Demand", "Model Performance", "Viva", "About"]
 
 
 st.set_page_config(page_title="BikeWise", page_icon="🚲", layout="wide")
@@ -88,7 +90,7 @@ def show_top_bar():
     with st.container(key="nav"):
 
         columns = st.columns(
-            [3.7, 0.95, 1.4, 1.85, 0.95], vertical_alignment="center"
+            [3.6, 0.9, 1.35, 1.8, 0.85, 0.9], vertical_alignment="center"
         )
 
         columns[0].html(
@@ -165,7 +167,7 @@ def show_about():
             "What happens": [
                 "Download and check the data",
                 "Split by time and scale the inputs",
-                "Try 20 settings and compare them",
+                f"Try {len(pd.read_csv(TRIALS_PATH))} settings and compare them",
                 "Train the final model and keep the best epoch",
                 "Test it on hours it never saw"
             ],
@@ -221,6 +223,8 @@ def main():
         show_predict_page()
     elif state.page == "Model Performance":
         show_performance_page()
+    elif state.page == "Viva":
+        show_viva_page()
     else:
         show_about()
 
