@@ -1,0 +1,37 @@
+/* Page width and space */
+.block-container { max-width: 1180px; padding-top: 0; padding-bottom: 4rem; }
+[data-testid="stHeader"] { background: transparent; }
+[data-testid="stMain"] { overflow-x: hidden; }
+
+/* The street picture goes from edge to edge */
+.street { position: relative; width: 100vw; margin-left: calc(50% - 50vw); }
+.street img {
+  display: block; width: 100%; height: max(580px, 36.25vw);
+  object-fit: cover; object-position: right bottom;
+}
+
+/* Text on the sky, lined up with the page below */
+.sky-text { position: absolute; top: 44px; left: max(5rem, calc(50vw - 590px + 5rem)); }
+.sky-text.light { color: #FFFFFF; }
+.sky-text.dark { color: #12304A; }
+.brand { font-size: 1.5rem; font-weight: 800; }
+.when { font-size: 1.5rem; font-weight: 500; margin-top: 22px; }
+.count { font-size: 8.5rem; font-weight: 800; line-height: 1; letter-spacing: -0.04em; }
+.count span { font-size: 1.9rem; font-weight: 600; letter-spacing: 0; margin-left: 12px; }
+.compare { font-size: 1.2rem; font-weight: 500; }
+
+/* The game */
+.question { font-size: 1.7rem; font-weight: 700; line-height: 1.3; max-width: 32em; }
+.result { margin: 0.6rem 0; }
+.result .name { display: flex; justify-content: space-between; font-weight: 600; }
+.result .bar { height: 26px; border-radius: 0 4px 4px 0; min-width: 3px; }
+
+/* Phones */
+@media (max-width: 640px) {
+  .street img { height: 470px; }
+  .sky-text { top: 26px; left: 1rem; }
+  .count { font-size: 5rem; }
+  .count span { display: block; font-size: 1.2rem; margin: 0 0 4px; }
+  .when, .compare { font-size: 1.05rem; }
+  .question { font-size: 1.25rem; }
+}

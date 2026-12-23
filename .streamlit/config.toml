@@ -1,0 +1,22 @@
+[server]
+enableStaticServing = true
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+base = "light"
+primaryColor = "#E8503A"
+backgroundColor = "#F3F7FA"
+secondaryBackgroundColor = "#E1EAF1"
+textColor = "#12304A"
+chartCategoricalColors = ["#1F6FB2", "#E8503A"]
+font = "Overpass, 'Segoe UI', sans-serif"
+
+[[theme.fontFaces]]
+family = "Overpass"
+url = "app/static/overpass.woff2"
+weight = "100 900"
