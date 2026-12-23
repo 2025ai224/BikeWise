@@ -1,11 +1,11 @@
 /* Dark page with two glows and a thin grid */
 .stApp {
   background:
-    linear-gradient(rgba(120, 140, 190, 0.06) 1px, transparent 1px) 0 0 / 60px 60px,
-    linear-gradient(90deg, rgba(120, 140, 190, 0.06) 1px, transparent 1px) 0 0 / 60px 60px,
-    radial-gradient(circle at 0% 12%, rgba(20, 130, 150, 0.5), transparent 28%),
-    radial-gradient(circle at 100% 88%, rgba(110, 80, 190, 0.45), transparent 32%),
-    #060A14;
+    linear-gradient(rgba(150, 210, 185, 0.05) 1px, transparent 1px) 0 0 / 60px 60px,
+    linear-gradient(90deg, rgba(150, 210, 185, 0.05) 1px, transparent 1px) 0 0 / 60px 60px,
+    radial-gradient(circle at 0% 12%, rgba(40, 150, 110, 0.42), transparent 28%),
+    radial-gradient(circle at 100% 88%, rgba(226, 96, 79, 0.34), transparent 32%),
+    #071E1A;
   background-attachment: fixed;
 }
 [data-testid="stHeader"] { background: transparent; }
@@ -15,95 +15,98 @@
 .welcome { text-align: center; position: relative; padding-top: 4px; }
 .logo { position: relative; width: 136px; height: 136px; margin: 0 auto 22px; }
 .logo .ring { position: absolute; inset: 0; border-radius: 50%; border: 3px solid transparent; }
-.logo .outer { border-top-color: #22D3EE; border-right-color: #A78BFA; animation: turn 7s linear infinite; }
-.logo .inner { inset: 15px; border-top-color: #22D3EE; border-left-color: #F472B6; animation: turn 5s linear infinite reverse; }
+.logo .outer { border-top-color: #FFB930; border-right-color: #FF7A6B; animation: turn 7s linear infinite; }
+.logo .inner { inset: 15px; border-top-color: #FFB930; border-left-color: #FF7A6B; animation: turn 5s linear infinite reverse; }
 .logo .center {
   position: absolute; inset: 30px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
-  background: radial-gradient(circle, #135A6B, #0A2230);
-  box-shadow: 0 0 34px rgba(34, 211, 238, 0.45);
+  background: radial-gradient(circle, #7A5712, #1C2A14);
+  box-shadow: 0 0 34px rgba(255, 185, 48, 0.4);
   font: 700 1.5rem "Space Grotesk", sans-serif; color: #FFFFFF;
 }
 .chip {
   display: inline-block; padding: 8px 22px; border-radius: 99px;
-  border: 1px solid #1B7F93; background: rgba(14, 90, 110, 0.25);
-  color: #67E8F9; font-weight: 600; letter-spacing: 0.17em; font-size: 0.95rem;
+  border: 1px solid #9A7424; background: rgba(120, 82, 10, 0.25);
+  color: #FFD27A; font-weight: 600; letter-spacing: 0.17em; font-size: 0.95rem;
 }
-.welcome-to { font: 500 1.8rem "Space Grotesk", sans-serif; color: #94A3B8; margin-top: 26px; }
+.welcome-to { font: 500 1.8rem "Space Grotesk", sans-serif; color: #9DB8AE; margin-top: 26px; }
 .big-name {
   font: 700 clamp(3.4rem, 10vw, 7.6rem)/1.08 "Space Grotesk", sans-serif;
   letter-spacing: -0.02em; color: #FFFFFF; text-shadow: 0 0 34px rgba(255, 255, 255, 0.28);
 }
-.big-name span { color: #2CCBEF; text-shadow: 0 0 34px rgba(34, 211, 238, 0.5); }
+.big-name span { color: #FFB930; text-shadow: 0 0 34px rgba(255, 185, 48, 0.4); }
 .tagline {
   font: 500 1.7rem "Space Grotesk", sans-serif; margin-top: 12px;
-  background: linear-gradient(90deg, #7AA8FF, #C084FC);
+  background: linear-gradient(90deg, #FFC95C, #FF7A6B);
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .typing {
   display: inline-block; overflow: hidden; white-space: nowrap;
-  font-family: "Courier New", monospace; font-size: 1.2rem; color: #5EEAD4;
+  font-family: "Courier New", monospace; font-size: 1.2rem; color: #8FE3BE;
   margin: 22px 0; width: 35ch; max-width: 100%; animation: typing 2.4s steps(35);
 }
 .names { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 12px 0 34px; }
 .names span {
   padding: 9px 18px; border-radius: 99px; font-weight: 600;
-  background: rgba(30, 32, 50, 0.8); border: 1px solid #363B52;
+  background: rgba(16, 48, 41, 0.85); border: 1px solid #2F5D51;
 }
 .dot { position: absolute; border-radius: 50%; animation: float 7s ease-in-out infinite alternate; }
 
 /* Top bar */
 .brand { display: flex; align-items: center; gap: 12px; white-space: nowrap; }
-.brand i { width: 15px; height: 15px; border-radius: 50%; background: #1792A8; }
+.brand i { width: 15px; height: 15px; border-radius: 50%; background: #FFB930; }
 .brand b { font: 700 1.65rem "Space Grotesk", sans-serif; color: #FFFFFF; }
-.brand small { font: 500 1rem "Space Grotesk", sans-serif; color: #94A3B8; }
+.brand small { font: 500 1rem "Space Grotesk", sans-serif; color: #9DB8AE; }
 .st-key-nav button { border-radius: 99px; border: 1px solid transparent; background: transparent; min-height: 48px; }
 .st-key-nav button p { font-weight: 600; white-space: nowrap; }
-.st-key-nav button:hover { border-color: #2A6F82; color: #FFFFFF; }
+.st-key-nav button:hover { border-color: #8A6A24; color: #FFFFFF; }
 .st-key-nav button[kind="primary"] {
-  background: linear-gradient(90deg, #17495C, #302C54); border-color: #22A7C0;
-  box-shadow: 0 0 20px rgba(34, 211, 238, 0.25); color: #FFFFFF;
+  background: linear-gradient(90deg, #5A4313, #6B3A26); border-color: #E0A030;
+  box-shadow: 0 0 20px rgba(255, 185, 48, 0.2); color: #FFFFFF;
 }
+.stApp .st-key-nav button[kind="primary"],
+.stApp .st-key-nav button[kind="primary"]:hover { color: #FFFFFF; }
 .viva {
   display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 14px;
-  padding: 13px 22px; border-radius: 99px; border: 1px solid #2B8F70;
-  background: rgba(24, 28, 40, 0.85); box-shadow: 0 0 22px rgba(52, 211, 153, 0.18);
+  padding: 13px 22px; border-radius: 99px; border: 1px solid #3F9A74;
+  background: rgba(11, 40, 33, 0.88); box-shadow: 0 0 22px rgba(110, 231, 168, 0.16);
 }
-.viva i { width: 12px; height: 12px; border-radius: 50%; background: #34D399; animation: blink 1.6s infinite alternate; }
-.viva em { font-style: normal; font-weight: 700; letter-spacing: 0.14em; font-size: 0.88rem; color: #34D399; }
+.viva i { width: 12px; height: 12px; border-radius: 50%; background: #6EE7A8; animation: blink 1.6s infinite alternate; }
+.viva em { font-style: normal; font-weight: 700; letter-spacing: 0.14em; font-size: 0.88rem; color: #6EE7A8; }
 .viva b { font-size: 1.15rem; color: #FFFFFF; }
-.viva small { font-size: 1rem; color: #94A3B8; }
-.line { height: 1px; background: linear-gradient(90deg, transparent, #46506B, transparent); margin: 8px 0 14px; }
+.viva small { font-size: 1rem; color: #9DB8AE; }
+.line { height: 1px; background: linear-gradient(90deg, transparent, #3C6E60, transparent); margin: 8px 0 14px; }
 
 /* Main buttons */
-.stApp button[kind="primary"] { font-weight: 700; color: #FFFFFF; }
+.stApp button[kind="primary"] { font-weight: 700; color: #2B1505; }
+.stApp button[kind="primary"]:hover { color: #2B1505; filter: brightness(1.08); }
 .stApp [data-testid="stMain"] div:not(.st-key-nav *) > button[kind="primary"] {
-  background: linear-gradient(110deg, #0891B2, #7C3AED); border: 0; border-radius: 14px; min-height: 48px;
+  background: linear-gradient(110deg, #FFB930, #FF7A6B); border: 0; border-radius: 14px; min-height: 48px;
 }
 
 /* Cards */
 .hero {
-  padding: 52px 44px 46px; border-radius: 26px; border: 1px solid #35435A;
-  background: linear-gradient(115deg, rgba(28, 72, 86, 0.75), rgba(30, 40, 62, 0.85) 45%, rgba(58, 48, 92, 0.8));
+  padding: 52px 44px 46px; border-radius: 26px; border: 1px solid #2C5A4E;
+  background: linear-gradient(115deg, rgba(24, 92, 72, 0.75), rgba(24, 58, 48, 0.88) 45%, rgba(110, 52, 40, 0.75));
 }
 .hero h1 {
   font: 700 clamp(2.2rem, 5vw, 3.2rem)/1.15 "Source Sans", sans-serif; margin: 34px 0 22px; padding: 0;
-  color: #E9FBFF;
+  color: #FFF6E3;
 }
-.hero p { font-size: 1.32rem; color: #CBD5E1; margin: 0; max-width: 46em; }
+.hero p { font-size: 1.32rem; color: #D3E3DB; margin: 0; max-width: 46em; }
 .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
-.card { padding: 26px 24px; border-radius: 22px; border: 1px solid #2D3246; background: rgba(22, 24, 38, 0.85); }
-.card em { font-style: normal; font-weight: 700; letter-spacing: 0.1em; font-size: 0.98rem; color: #22D3EE; }
+.card { padding: 26px 24px; border-radius: 22px; border: 1px solid #23483F; background: rgba(12, 42, 36, 0.88); }
+.card em { font-style: normal; font-weight: 700; letter-spacing: 0.1em; font-size: 0.98rem; color: #FFB930; }
 .card b { display: block; font: 700 2.4rem/1.2 "Space Grotesk", sans-serif; color: #FFFFFF; margin: 12px 0 8px; }
-.card span { font-size: 1.1rem; color: #94A3B8; }
+.card span { font-size: 1.1rem; color: #9DB8AE; }
 
 /* Charts */
 [data-testid="stVegaLiteChart"] {
-  border-radius: 14px; overflow: hidden; box-shadow: 0 0 0 1px #2D3246;
+  border-radius: 14px; overflow: hidden; box-shadow: 0 0 0 1px #23483F;
 }
 
 /* The street picture */
-.street { position: relative; border-radius: 26px; overflow: hidden; border: 1px solid #35435A; }
+.street { position: relative; border-radius: 26px; overflow: hidden; border: 1px solid #2C5A4E; }
 .street img { display: block; width: 100%; height: 480px; object-fit: cover; object-position: right bottom; }
 .sky-text { position: absolute; top: 34px; left: 44px; }
 .sky-text.light { color: #FFFFFF; }

@@ -17,8 +17,8 @@ COMPARISON_PATH = ARTIFACTS / "model_comparison.csv"
 MLFLOW_PATH = ARTIFACTS / "mlflow_model.json"
 LOSS_PLOT_PATH = ARTIFACTS / "plots" / "training_loss.png"
 
-CYAN = "#0E9FBF"
-PINK = "#D9559B"
+GREEN = "#2FA08A"
+GOLD = "#D98A1C"
 
 
 def read_json(path):
@@ -57,7 +57,7 @@ def show_results_tab():
 
     st.line_chart(
         week_df[["Actual", "Predicted"]],
-        color=[CYAN, PINK],
+        color=[GREEN, GOLD],
         y_label="Bikes rented",
         height=340
     )
@@ -73,7 +73,7 @@ def show_results_tab():
     )
 
     st.bar_chart(
-        comparison, x="Model", y="RMSE", color=CYAN,
+        comparison, x="Model", y="RMSE", color=GREEN,
         horizontal=True, sort="RMSE", height=280
     )
     st.dataframe(comparison.round(2), hide_index=True, width="stretch")

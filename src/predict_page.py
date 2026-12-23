@@ -23,8 +23,8 @@ TARGET_SCALER_PATH = PROJECT_FOLDER / "models" / "target_scaler.pkl"
 PARAMS_PATH = PROJECT_FOLDER / "artifacts" / "optuna" / "best_params.json"
 PREDICTIONS_PATH = PROJECT_FOLDER / "artifacts" / "test_predictions.csv"
 
-CYAN = "#0E9FBF"
-PINK = "#D9559B"
+GREEN = "#2FA08A"
+GOLD = "#D98A1C"
 LIGHT = "#E6EBF5"
 
 # Names shown on the page. The dataset stores them as numbers.
@@ -121,7 +121,7 @@ def show_day_tab(day_bikes, hour):
     )
     st.write(
         f"The model expects {sum(day_bikes):,} rentals over the whole day. "
-        "The pink bar is the hour you picked."
+        "The gold bar is the hour you picked."
     )
 
     chart_df = pd.DataFrame({
@@ -224,8 +224,8 @@ def show_game_tab(bike_df):
 
         st.html(
             result_bar("Real answer", actual, "", LIGHT, longest)
-            + result_bar("You", guess, f", off by {abs(guess - actual)}", PINK, longest)
-            + result_bar("BikeWise", predicted, f", off by {abs(predicted - actual)}", CYAN, longest)
+            + result_bar("You", guess, f", off by {abs(guess - actual)}", GOLD, longest)
+            + result_bar("BikeWise", predicted, f", off by {abs(predicted - actual)}", GREEN, longest)
         )
 
         if st.button("Next question", type="primary"):

@@ -9,13 +9,13 @@ gatherUsageStats = false
 
 [theme]
 base = "dark"
-primaryColor = "#22D3EE"
-backgroundColor = "#060A14"
-secondaryBackgroundColor = "#14172B"
-textColor = "#E6EBF5"
-borderColor = "#2B3148"
+primaryColor = "#FFB930"
+backgroundColor = "#071E1A"
+secondaryBackgroundColor = "#0F322B"
+textColor = "#EEF6F1"
+borderColor = "#2C5A4E"
 headingFont = "Space Grotesk, sans-serif"
-chartCategoricalColors = ["#0E9FBF", "#D9559B"]
+chartCategoricalColors = ["#2FA08A", "#D98A1C"]
 
 [[theme.fontFaces]]
 family = "Space Grotesk"
