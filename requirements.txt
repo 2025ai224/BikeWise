@@ -1,0 +1,26 @@
+# Data handling
+numpy
+pandas
+requests
+
+# Data preprocessing and evaluation
+scikit-learn
+joblib
+
+# Data visualization
+matplotlib
+
+# Deep Learning
+torch
+
+# Hyperparameter tuning
+optuna
+
+# Experiment tracking
+mlflow
+
+# Dashboard
+streamlit
+
+# Environment variables
+python-dotenv

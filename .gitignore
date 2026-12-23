@@ -1,0 +1,57 @@
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# MLflow tracking data
+mlruns/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Generated datasets
+data/raw/*
+!data/raw/.gitkeep
+
+data/processed/*
+!data/processed/.gitkeep
+
+# Generated plots
+artifacts/plots/*
+!artifacts/plots/.gitkeep
+
+# Generated model files
+models/*
+!models/.gitkeep
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Local MLflow database
+mlflow.db
+mlflow.db-shm
+mlflow.db-wal
+
+# Files the dashboard needs, so keep them on GitHub
+!data/processed/bike_processed.csv
+!models/tuned_model.pth
+!models/input_scaler.pkl
+!models/target_scaler.pkl
+!artifacts/plots/training_loss.png
+
+# Streamlit secrets
+.streamlit/secrets.toml
