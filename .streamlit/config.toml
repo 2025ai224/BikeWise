@@ -8,15 +8,16 @@ toolbarMode = "minimal"
 gatherUsageStats = false
 
 [theme]
-base = "light"
-primaryColor = "#E8503A"
-backgroundColor = "#F3F7FA"
-secondaryBackgroundColor = "#E1EAF1"
-textColor = "#12304A"
-chartCategoricalColors = ["#1F6FB2", "#E8503A"]
-font = "Overpass, 'Segoe UI', sans-serif"
+base = "dark"
+primaryColor = "#22D3EE"
+backgroundColor = "#060A14"
+secondaryBackgroundColor = "#14172B"
+textColor = "#E6EBF5"
+borderColor = "#2B3148"
+headingFont = "Space Grotesk, sans-serif"
+chartCategoricalColors = ["#0E9FBF", "#D9559B"]
 
 [[theme.fontFaces]]
-family = "Overpass"
-url = "app/static/overpass.woff2"
-weight = "100 900"
+family = "Space Grotesk"
+url = "app/static/space-grotesk.woff2"
+weight = "300 700"
