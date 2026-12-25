@@ -17,6 +17,7 @@ from src.performance_page import (
 from src.model import BikeDemandModel
 from src.predict_page import load_dataset, load_model_assets
 from src.viva_choices import show_choices
+from src.viva_class import show_class_questions
 
 
 PROJECT_FOLDER = Path(__file__).resolve().parent.parent
@@ -339,11 +340,11 @@ def show_viva_page():
 
     tabs = st.tabs([
         "1. Data and model", "2. Training loop", "3. Tuning",
-        "4. MLflow", "5. Results", "What, why, why not", "Questions"
+        "4. MLflow", "5. Results", "Class questions", "What, why, why not", "Questions"
     ])
     pages = [
         show_data_tab, show_loop_tab, show_tuning,
-        show_mlflow, show_results, show_choices, show_questions
+        show_mlflow, show_results, show_class_questions, show_choices, show_questions
     ]
 
     for tab, page in zip(tabs, pages):
