@@ -12,7 +12,7 @@ from dotenv import load_dotenv
 
 from src.data_loader import create_data_loaders
 from src.evaluate import evaluate_model
-from src.model import BikeDemandModel
+from src.model import BikeDemandModel, device
 
 
 EXPERIMENT_NAME = (
@@ -30,6 +30,9 @@ def train_one_epoch(model, train_loader, loss_function, optimizer):
     total_loss = 0
 
     for features, target in train_loader:
+
+        features = features.to(device)
+        target = target.to(device)
 
         predictions = model(features)                  # 1. forward
         loss = loss_function(predictions, target)      # 2. loss
@@ -51,6 +54,8 @@ def validate(model, val_loader, loss_function):
 
     with torch.no_grad():
         for features, target in val_loader:
+            features = features.to(device)
+            target = target.to(device)
             predictions = model(features)
             loss = loss_function(predictions, target)
             total_loss += loss.item() * len(features)
@@ -63,11 +68,11 @@ def get_results(model, dataset, y_scaler):
     model.eval()
 
     with torch.no_grad():
-        predictions = model(dataset.X)
+        predictions = model(dataset.X.to(device))
 
     # Convert scaled values back into rental counts
     actual = y_scaler.inverse_transform(dataset.y.numpy()).ravel()
-    predicted = y_scaler.inverse_transform(predictions.numpy()).ravel()
+    predicted = y_scaler.inverse_transform(predictions.cpu().numpy()).ravel()
 
     return evaluate_model(actual, predicted)
 
@@ -97,7 +102,9 @@ def train_model():
     model = BikeDemandModel(
         input_size=train_loader.dataset.X.shape[1],
         hidden_size=best_params["hidden_size"]
-    )
+    ).to(device)
+
+    print("Using", device)
 
     loss_function = nn.MSELoss()
 
@@ -183,6 +190,9 @@ def train_model():
     test_mae, test_rmse, test_r2 = get_results(
         model, test_loader.dataset, y_scaler
     )
+
+    # Save the final model on the CPU, so it opens on every laptop
+    model.to("cpu")
 
     # Record the final model in Databricks MLflow
     # Host and token are read from the .env file

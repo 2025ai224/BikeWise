@@ -2,6 +2,10 @@ import torch
 import torch.nn as nn
 
 
+# Choose the device once. All other files import it from here.
+device = "cuda" if torch.cuda.is_available() else "cpu"
+
+
 class BikeDemandModel(nn.Module):
 
     def __init__(self, input_size, hidden_size=48):

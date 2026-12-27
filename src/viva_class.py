@@ -289,10 +289,10 @@ CLASS_QUESTIONS = [
         "topic": "CPU or GPU",
         "question": "How would you train on a GPU?",
         "ask": "What must change in the code for a GPU?",
-        "answer": "Install PyTorch with GPU support, check `torch.cuda.is_available()`, and move the model and every batch with `.to(\"cuda\")`. Both must be on the same device.",
-        "file": "src/train.py",
-        "code": "for features, target in train_loader:",
-        "lines": 3
+        "answer": "Nothing. `device` is chosen once in `src/model.py`: `cuda` if there is a GPU, else `cpu`. The other files import it and use `.to(device)` on the model and on every batch. Only PyTorch with GPU support must be installed.",
+        "file": "src/model.py",
+        "code": "device = ",
+        "lines": 1
     },
     {
         "topic": "CPU or GPU",

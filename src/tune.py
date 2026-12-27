@@ -11,7 +11,7 @@ from dotenv import load_dotenv
 from sklearn.metrics import mean_squared_error
 
 from src.data_loader import create_data_loaders
-from src.model import BikeDemandModel
+from src.model import BikeDemandModel, device
 
 
 EXPERIMENT_NAME = (
@@ -43,7 +43,7 @@ def objective(trial):
     model = BikeDemandModel(
         input_size=train_loader.dataset.X.shape[1],
         hidden_size=hidden_size
-    )
+    ).to(device)
 
     loss_function = nn.MSELoss()
 
@@ -61,6 +61,9 @@ def objective(trial):
 
         for features, target in train_loader:
 
+            features = features.to(device)
+            target = target.to(device)
+
             predictions = model(features)
             loss = loss_function(predictions, target)
 
@@ -76,7 +79,7 @@ def objective(trial):
 
         with torch.no_grad():
             for features, target in val_loader:
-                predicted.append(model(features))
+                predicted.append(model(features.to(device)).cpu())
                 actual.append(target)
 
         # Convert scaled values back into rental counts

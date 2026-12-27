@@ -13,7 +13,7 @@ from sklearn.metrics import mean_absolute_error
 from sklearn.metrics import mean_squared_error, r2_score
 
 from src.data_loader import BikeDataset, load_processed_data
-from src.model import BikeDemandModel
+from src.model import BikeDemandModel, device
 
 
 def calculate_metrics(actual, predicted):
@@ -39,6 +39,9 @@ def train_neural_model(model, train_loader, learning_rate):
     for epoch in range(30):
 
         for features, target in train_loader:
+
+            features = features.to(device)
+            target = target.to(device)
 
             predictions = model(features)
             loss = loss_function(predictions, target)
@@ -115,7 +118,7 @@ def compare_models():
 
     X_val_tensor = torch.tensor(
         X_val.values, dtype=torch.float32
-    )
+    ).to(device)
 
     # 4. PyTorch model with default settings (not tuned)
     torch.manual_seed(42)
@@ -128,7 +131,7 @@ def compare_models():
 
     original_model = BikeDemandModel(
         input_size=X_train.shape[1]
-    )
+    ).to(device)
 
     original_model = train_neural_model(
         original_model,
@@ -141,7 +144,7 @@ def compare_models():
     with torch.no_grad():
         prediction = original_model(
             X_val_tensor
-        ).numpy()
+        ).cpu().numpy()
 
     prediction = y_scaler.inverse_transform(
         prediction
@@ -168,10 +171,13 @@ def compare_models():
     tuned_model = BikeDemandModel(
         input_size=X_train.shape[1],
         hidden_size=best_params["hidden_size"]
-    )
+    ).to(device)
 
     tuned_model.load_state_dict(
-        torch.load(project_folder / "models" / "tuned_model.pth")
+        torch.load(
+            project_folder / "models" / "tuned_model.pth",
+            map_location=device
+        )
     )
 
     tuned_model.eval()
@@ -179,7 +185,7 @@ def compare_models():
     with torch.no_grad():
         prediction = tuned_model(
             X_val_tensor
-        ).numpy()
+        ).cpu().numpy()
 
     prediction = y_scaler.inverse_transform(
         prediction
