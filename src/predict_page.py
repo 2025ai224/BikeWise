@@ -9,6 +9,7 @@ import pandas as pd
 import streamlit as st
 import torch
 
+from src.cockpit import dial, display, make_cockpit, set_sky
 from src.predict import load_tuned_model, predict_demand
 from src.scene import RENTALS_PER_BIKE, make_scene
 
@@ -23,9 +24,9 @@ TARGET_SCALER_PATH = PROJECT_FOLDER / "models" / "target_scaler.pkl"
 PARAMS_PATH = PROJECT_FOLDER / "artifacts" / "optuna" / "best_params.json"
 PREDICTIONS_PATH = PROJECT_FOLDER / "artifacts" / "test_predictions.csv"
 
-GREEN = "#2FA08A"
-GOLD = "#D98A1C"
-LIGHT = "#E6EBF5"
+BLUE = "#1F6FC4"
+CORAL = "#E8562F"
+DARK = "#10263B"
 
 # Names shown on the page. The dataset stores them as numbers.
 MONTHS = [
@@ -94,8 +95,8 @@ def predict_day(values, columns, model, input_scaler, target_scaler):
     return results
 
 
-def show_scene(place, hour, weather, bikes, day, month, average):
-    """Draw the street for one hour."""
+def show_scene(place, hour, weather, bikes, day, month, average, readings):
+    """Draw the street and the handlebar for one hour, and give the page the same sky."""
 
     if bikes >= average:
         compare = f"{bikes / average:.1f} times an average hour"
@@ -106,8 +107,22 @@ def show_scene(place, hour, weather, bikes, day, month, average):
 
     month_number = MONTHS.index(month) + 1
 
+    # The needle starts where it was the last time
+    old_bikes = st.session_state.get("needle", 0)
+    st.session_state.needle = bikes
+
+    cockpit = make_cockpit([
+        dial("Humidity", readings["humidity"], 0, 100, readings["humidity"], "%"),
+        dial("Temperature", readings["celsius"], -10, 40, readings["celsius"], "°C"),
+        dial("Bikes this hour", bikes, 0, 1000, f"{bikes:,}", start=old_bikes, big=True),
+        dial("Wind", readings["wind"], 0, 60, readings["wind"], "km/h", steps=6),
+        display("Time", hour_name(hour), day)
+    ])
+
     place.html(
-        make_scene(hour, weather, bikes, month_number, when, compare)
+        set_sky(hour, weather)
+        + make_scene(hour, weather, bikes, month_number, when, compare)
+        + cockpit
     )
 
 
@@ -121,7 +136,7 @@ def show_day_tab(day_bikes, hour):
     )
     st.write(
         f"The model expects {sum(day_bikes):,} rentals over the whole day. "
-        "The gold bar is the hour you picked."
+        "The orange bar is the hour you picked."
     )
 
     chart_df = pd.DataFrame({
@@ -147,7 +162,7 @@ def result_bar(name, bikes, note, color, longest):
     return (
         f'<div class="result"><div class="name"><span>{name}</span>'
         f"<span>{bikes:,} bikes{note}</span></div>"
-        f'<div class="bar" style="width:{width:.0f}%;background:{color}"></div></div>'
+        f'<div class="track"><div class="bar" style="width:{width:.0f}%;background:{color}"></div></div></div>'
     )
 
 
@@ -223,9 +238,9 @@ def show_game_tab(bike_df):
         longest = max(actual, guess, predicted, 1)
 
         st.html(
-            result_bar("Real answer", actual, "", LIGHT, longest)
-            + result_bar("You", guess, f", off by {abs(guess - actual)}", GOLD, longest)
-            + result_bar("BikeWise", predicted, f", off by {abs(predicted - actual)}", GREEN, longest)
+            result_bar("Real answer", actual, "", DARK, longest)
+            + result_bar("You", guess, f", off by {abs(guess - actual)}", CORAL, longest)
+            + result_bar("BikeWise", predicted, f", off by {abs(predicted - actual)}", BLUE, longest)
         )
 
         if st.button("Next question", type="primary"):
@@ -302,13 +317,15 @@ def show_predict_page():
         values, columns, model, input_scaler, target_scaler
     )
 
+    readings = {"celsius": celsius, "humidity": humidity, "wind": wind}
+
     # Play all 24 hours, then go back to the chosen hour
     if play:
         for h in range(24):
-            show_scene(scene, h, weather, day_bikes[h], day, month, average)
+            show_scene(scene, h, weather, day_bikes[h], day, month, average, readings)
             time.sleep(0.45)
 
-    show_scene(scene, hour, weather, day_bikes[hour], day, month, average)
+    show_scene(scene, hour, weather, day_bikes[hour], day, month, average, readings)
 
     st.caption(
         f"The street gets one more bike for every {RENTALS_PER_BIKE} rentals. "

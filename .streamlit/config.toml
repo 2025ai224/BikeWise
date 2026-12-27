@@ -8,14 +8,14 @@ toolbarMode = "minimal"
 gatherUsageStats = false
 
 [theme]
-base = "dark"
-primaryColor = "#FFB930"
-backgroundColor = "#071E1A"
-secondaryBackgroundColor = "#0F322B"
-textColor = "#EEF6F1"
-borderColor = "#2C5A4E"
+base = "light"
+primaryColor = "#C8431B"
+backgroundColor = "#F4F8FC"
+secondaryBackgroundColor = "#E3EDF6"
+textColor = "#10263B"
+borderColor = "#B4C5D6"
 headingFont = "Space Grotesk, sans-serif"
-chartCategoricalColors = ["#2FA08A", "#D98A1C"]
+chartCategoricalColors = ["#1F6FC4", "#E8562F"]
 
 [[theme.fontFaces]]
 family = "Space Grotesk"

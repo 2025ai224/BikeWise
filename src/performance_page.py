@@ -18,8 +18,8 @@ COMPARISON_PATH = ARTIFACTS / "model_comparison.csv"
 MLFLOW_PATH = ARTIFACTS / "mlflow_model.json"
 LOSS_PLOT_PATH = ARTIFACTS / "plots" / "training_loss.png"
 
-GREEN = "#2FA08A"
-GOLD = "#D98A1C"
+BLUE = "#1F6FC4"
+CORAL = "#E8562F"
 
 
 def find(file_name, pattern):
@@ -65,7 +65,7 @@ def show_results_tab():
 
     st.line_chart(
         week_df[["Actual", "Predicted"]],
-        color=[GREEN, GOLD],
+        color=[BLUE, CORAL],
         y_label="Bikes rented",
         height=340
     )
@@ -81,7 +81,7 @@ def show_results_tab():
     )
 
     st.bar_chart(
-        comparison, x="Model", y="RMSE", color=GREEN,
+        comparison, x="Model", y="RMSE", color=BLUE,
         horizontal=True, sort="RMSE", height=280
     )
     st.dataframe(comparison.round(2), hide_index=True, width="stretch")

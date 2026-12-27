@@ -1,6 +1,9 @@
+import json
+
 import pandas as pd
 import streamlit as st
 
+from src.cockpit import dial, display, make_cockpit, make_road, make_wheel
 from src.evaluate import evaluate_model
 from src.performance_page import TRIALS_PATH, show_performance_page
 from src.predict_page import (
@@ -45,30 +48,14 @@ def show_welcome():
 
     names = "".join(f"<span>{name}</span>" for name in STUDENTS)
 
-    # Small floating dots: left %, top px, size px, color
-    dots = [
-        (4, 215, 6, "#FFB930"), (22, 190, 7, "#D9604F"), (35, 240, 9, "#FFB930"),
-        (62, 285, 8, "#FFB930"), (72, 270, 11, "#D9604F"), (81, 90, 7, "#3C8F72"),
-        (92, 135, 9, "#B98A2C"), (97, 430, 6, "#FFB930"), (8, 520, 8, "#B98A2C")
-    ]
-    dots_html = "".join(
-        f'<div class="dot" style="left:{x}%;top:{y}px;width:{size}px;'
-        f'height:{size}px;background:{color};animation-delay:-{y / 60:.1f}s"></div>'
-        for x, y, size, color in dots
-    )
-
     st.html(f'''
     <div class="welcome">
-      {dots_html}
-      <div class="logo">
-        <div class="ring outer"></div><div class="ring inner"></div>
-        <div class="center">BW</div>
-      </div>
-      <div class="chip">DEEP LEARNING PROJECT</div>
+      {make_wheel()}
+      <div class="chip">Deep Learning Project</div>
       <div class="welcome-to">Welcome to</div>
       <div class="big-name">Bike<span>Wise</span></div>
       <div class="tagline">AI-Based Bike Rental Demand Predictor</div>
-      <div class="typing">&gt; initialising prediction engine...</div>
+      {make_road()}
       <div class="names">{names}</div>
     </div>''')
 
@@ -108,32 +95,25 @@ def show_top_bar():
     left, right = st.columns([3.2, 1], vertical_alignment="center")
 
     left.html(
-        '<div class="viva"><i></i><em>VIVA IN PROGRESS</em>'
+        '<div class="viva"><i></i><em>Viva in progress</em>'
         f"<b>{state.student}</b><small>{STUDENTS[state.student]}</small></div>"
     )
     right.button(
-        "Switch student", type="primary", width="stretch",
+        "Switch student", width="stretch",
         on_click=choose_student, args=[None]
     )
 
     st.html('<div class="line"></div>')
 
 
-def card(label, value, note):
-    return (
-        f'<div class="card"><em>{label}</em><b>{value}</b>'
-        f"<span>{note}</span></div>"
-    )
-
-
 def show_home():
 
     st.html('''
     <div class="hero">
-      <div class="chip">BY BYTEBUDDIES</div>
+      <div><div class="chip">by ByteBuddies</div>
       <h1>Bike Demand Predictor</h1>
       <p>A deep learning project that predicts how many bikes will be rented
-      in one hour from the time and the weather.</p>
+      in one hour from the time and the weather.</p></div>
     </div>''')
 
     predictions_df = pd.read_csv(PREDICTIONS_PATH)
@@ -141,13 +121,21 @@ def show_home():
         predictions_df["Actual"], predictions_df["Predicted"]
     )
 
-    st.html(
-        '<div class="cards">'
-        + card("DATASET", f"{len(load_dataset()):,}", "Hours of bike sharing in Washington DC")
-        + card("TEST R²", f"{r2:.4f}", f"On {len(predictions_df):,} unseen hours")
-        + card("TUNING", f"{len(pd.read_csv(TRIALS_PATH))} trials", "Optuna, tracked in MLflow")
-        + card("MODEL", "PyTorch", "Neural network with one hidden layer")
-        + "</div>"
+    with open(PARAMS_PATH, "r") as file:
+        hidden_size = json.load(file)["hidden_size"]
+
+    # Every number on the handlebar is read from the project files
+    st.html(make_cockpit([
+        display("Dataset", f"{len(load_dataset()):,}", "hourly records"),
+        display("Model", "PyTorch", "one hidden layer"),
+        dial("Test R²", r2, 0, 1, f"{r2:.4f}", big=True),
+        display("Tuning", f"{len(pd.read_csv(TRIALS_PATH))} trials", "with Optuna"),
+        display("Hidden layer", f"{hidden_size}", "neurons")
+    ]))
+
+    st.write(
+        f"The big needle shows the test R² on {len(predictions_df):,} hours the model never saw. "
+        "1 is perfect, and 0 is no better than the average."
     )
 
 

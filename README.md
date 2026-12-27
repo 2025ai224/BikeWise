@@ -107,6 +107,7 @@ Run from the project folder, in this order:
 | `src/predict.py` | Prediction with the MLflow model |
 | `src/compare_models.py` | Comparison with other models |
 | `src/scene.py` | Draws the street picture for the dashboard |
+| `src/cockpit.py` | Draws the handlebar and the round instruments for the dashboard |
 | `src/predict_page.py` | Bike Demand page of the dashboard |
 | `src/performance_page.py` | Model Performance page of the dashboard |
 | `src/viva_choices.py` | What we used, why, and why not another option |

@@ -1,148 +1,220 @@
-/* Dark page with two glows and a thin grid */
-.stApp {
-  background:
-    linear-gradient(rgba(150, 210, 185, 0.05) 1px, transparent 1px) 0 0 / 60px 60px,
-    linear-gradient(90deg, rgba(150, 210, 185, 0.05) 1px, transparent 1px) 0 0 / 60px 60px,
-    radial-gradient(circle at 0% 12%, rgba(40, 150, 110, 0.42), transparent 28%),
-    radial-gradient(circle at 100% 88%, rgba(226, 96, 79, 0.34), transparent 32%),
-    #071E1A;
-  background-attachment: fixed;
-}
-[data-testid="stHeader"] { background: transparent; }
-.block-container { max-width: 1210px; padding-top: 2rem; padding-bottom: 4rem; }
+/* ==========================================================
+   BIKEWISE: "Morning ride" theme
+   Glassmorphism: the page is a sheet of glass in front of the sky.
+   Neumorphism: the controls are soft parts of that sheet.
+   Skeuomorphism: chrome handlebar, instruments with needles,
+   rubber grips, and sliders that move a small bicycle wheel.
+   ========================================================== */
 
-/* Welcome page */
-.welcome { text-align: center; position: relative; padding-top: 4px; }
-.logo { position: relative; width: 136px; height: 136px; margin: 0 auto 22px; }
-.logo .ring { position: absolute; inset: 0; border-radius: 50%; border: 3px solid transparent; }
-.logo .outer { border-top-color: #FFB930; border-right-color: #FF7A6B; animation: turn 7s linear infinite; }
-.logo .inner { inset: 15px; border-top-color: #FFB930; border-left-color: #FF7A6B; animation: turn 5s linear infinite reverse; }
-.logo .center {
-  position: absolute; inset: 30px; border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  background: radial-gradient(circle, #7A5712, #1C2A14);
-  box-shadow: 0 0 34px rgba(255, 185, 48, 0.4);
-  font: 700 1.5rem "Space Grotesk", sans-serif; color: #FFFFFF;
+/* The browser can fade colors only when it knows that they are colors. \3c is the sign for "less than". */
+@property --sky-top { syntax: "\3c color>"; inherits: true; initial-value: #2C86DA; }
+@property --sky-bottom { syntax: "\3c color>"; inherits: true; initial-value: #FFD2A8; }
+@property --light { syntax: "\3c number>"; inherits: true; initial-value: 1; }
+
+:root {
+  --ink: #10263B;
+  --soft: #3D5268;
+  --coral: #C8431B;
+  --sheet: #E3EDF6;
+  --raised: -6px -6px 14px rgba(255, 255, 255, 0.95), 7px 7px 16px rgba(110, 140, 172, 0.5);
+  --pressed: inset 4px 4px 10px rgba(110, 140, 172, 0.6), inset -4px -4px 10px #FFFFFF;
+  --chrome: conic-gradient(#FFFFFF, #8D9AA8, #F4F7FA, #7C8998, #FFFFFF, #95A2B0, #F1F5F8, #7A8796, #FFFFFF);
+  --rubber: linear-gradient(#4C5563, #232A34 45%, #11151B);
+  --title: "Space Grotesk", sans-serif;
 }
-.chip {
-  display: inline-block; padding: 8px 22px; border-radius: 99px;
-  border: 1px solid #9A7424; background: rgba(120, 82, 10, 0.25);
-  color: #FFD27A; font-weight: 600; letter-spacing: 0.17em; font-size: 0.95rem;
+
+/* ---------- The sky and the hills stay still behind the glass ---------- */
+.stApp { background: linear-gradient(var(--sky-top), var(--sky-bottom) 78%); color: var(--ink); transition: --sky-top 0.8s, --sky-bottom 0.8s, --light 0.8s; }
+.stApp::before {
+  content: ""; position: fixed; inset: auto 0 0; height: 62vh; pointer-events: none; filter: brightness(var(--light));
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 600' preserveAspectRatio='none'%3E%3Cpath d='M0 260Q220 90 430 220T860 170T1260 200T1600 110V600H0Z' fill='%2389B7C9'/%3E%3Cpath d='M0 340Q260 190 560 310T1080 280T1600 230V600H0Z' fill='%235FA58F'/%3E%3Cpath d='M0 430Q360 300 760 410T1600 340V600H0Z' fill='%233C8C63'/%3E%3Cpath d='M0 530Q500 430 900 500T1600 450V600H0Z' fill='%23286C4B'/%3E%3Cpath d='M620 600Q760 520 1010 505T1600 452V470Q1250 510 1060 530T940 600Z' fill='%23F3E3C6'/%3E%3C/svg%3E") bottom / 100% 100% no-repeat;
 }
-.welcome-to { font: 500 1.8rem "Space Grotesk", sans-serif; color: #9DB8AE; margin-top: 26px; }
-.big-name {
-  font: 700 clamp(3.4rem, 10vw, 7.6rem)/1.08 "Space Grotesk", sans-serif;
-  letter-spacing: -0.02em; color: #FFFFFF; text-shadow: 0 0 34px rgba(255, 255, 255, 0.28);
+.stApp::after {
+  content: ""; position: fixed; right: 3vw; top: 5vh; width: 230px; height: 230px; pointer-events: none; border-radius: 50%; opacity: calc((var(--light) - 0.45) * 2);
+  background: radial-gradient(circle, #FFFDF0 0 24%, #FFE38F 34%, rgba(255, 210, 120, 0.5) 42%, transparent 70%);
 }
-.big-name span { color: #FFB930; text-shadow: 0 0 34px rgba(255, 185, 48, 0.4); }
-.tagline {
-  font: 500 1.7rem "Space Grotesk", sans-serif; margin-top: 12px;
-  background: linear-gradient(90deg, #FFC95C, #FF7A6B);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
+[data-testid="stAppViewContainer"] { position: relative; z-index: 1; }
+[data-testid="stAppViewContainer"], [data-testid="stHeader"] { background: transparent; }
+
+/* The sheet of glass */
+.block-container {
+  max-width: 1230px; margin: 26px auto 60px; padding: 30px 42px 46px; border-radius: 34px;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  background: linear-gradient(140deg, rgba(238, 245, 251, 0.9), rgba(221, 233, 244, 0.8));
+  -webkit-backdrop-filter: blur(22px) saturate(1.5); backdrop-filter: blur(22px) saturate(1.5);
+  box-shadow: inset 0 1px 0 #FFFFFF, inset 0 0 40px rgba(255, 255, 255, 0.4), 0 30px 60px rgba(16, 38, 59, 0.38);
 }
-.typing {
-  display: inline-block; overflow: hidden; white-space: nowrap;
-  font-family: "Courier New", monospace; font-size: 1.2rem; color: #8FE3BE;
-  margin: 22px 0; width: 35ch; max-width: 100%; animation: typing 2.4s steps(35);
-}
-.names { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 12px 0 34px; }
+.stApp h1, .stApp h2, .stApp h3 { color: var(--ink); }
+[data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] p { color: var(--soft); opacity: 1; }
+
+/* ---------- Welcome page ---------- */
+.welcome { position: relative; text-align: center; padding-bottom: 6px; }
+.wheel { position: relative; width: 156px; height: 156px; margin: 0 auto 6px; filter: drop-shadow(0 14px 12px rgba(16, 38, 59, 0.35)); }
+.wheel img { width: 100%; animation: turn 9s linear infinite; }
+.hub-cap { position: absolute; inset: 52px; display: grid; place-items: center; border-radius: 50%; background: radial-gradient(circle, #F7F9FB 0 56%, transparent 57%), var(--chrome); box-shadow: 0 3px 7px rgba(16, 38, 59, 0.5), inset 0 0 0 1px #75818F; font: 700 1.15rem var(--title); color: var(--coral); }
+.chip { display: inline-block; padding: 7px 20px; border-radius: 99px; background: var(--sheet); box-shadow: var(--raised); color: var(--ink); font-weight: 600; }
+.welcome-to { margin-top: 10px; font: 500 1.6rem var(--title); color: var(--soft); }
+.big-name { font: 700 clamp(3.4rem, 10vw, 7.2rem)/1.02 var(--title); letter-spacing: -0.03em; color: var(--ink); text-shadow: 0 2px 0 #FFFFFF, 0 9px 16px rgba(16, 38, 59, 0.25); }
+.big-name span { color: var(--coral); }
+.tagline { margin-top: 6px; font: 500 1.5rem var(--title); color: var(--ink); }
+.road { display: block; width: calc(100% + 84px); height: 150px; margin: 0 -42px 18px; object-fit: cover; object-position: center bottom; }
+.names { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin: 4px 0 18px; }
+/* Number plates with two screws */
 .names span {
-  padding: 9px 18px; border-radius: 99px; font-weight: 600;
-  background: rgba(16, 48, 41, 0.85); border: 1px solid #2F5D51;
-}
-.dot { position: absolute; border-radius: 50%; animation: float 7s ease-in-out infinite alternate; }
-
-/* Top bar */
-.brand { display: flex; align-items: center; gap: 12px; white-space: nowrap; }
-.brand i { width: 15px; height: 15px; border-radius: 50%; background: #FFB930; }
-.brand b { font: 700 1.65rem "Space Grotesk", sans-serif; color: #FFFFFF; }
-.brand small { font: 500 1rem "Space Grotesk", sans-serif; color: #9DB8AE; }
-.st-key-nav button { border-radius: 99px; border: 1px solid transparent; background: transparent; min-height: 48px; }
-.st-key-nav button p { font-weight: 600; white-space: nowrap; }
-.st-key-nav button:hover { border-color: #8A6A24; color: #FFFFFF; }
-.st-key-nav button[kind="primary"] {
-  background: linear-gradient(90deg, #5A4313, #6B3A26); border-color: #E0A030;
-  box-shadow: 0 0 20px rgba(255, 185, 48, 0.2); color: #FFFFFF;
-}
-.stApp .st-key-nav button[kind="primary"],
-.stApp .st-key-nav button[kind="primary"]:hover { color: #FFFFFF; }
-.viva {
-  display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 14px;
-  padding: 13px 22px; border-radius: 99px; border: 1px solid #3F9A74;
-  background: rgba(11, 40, 33, 0.88); box-shadow: 0 0 22px rgba(110, 231, 168, 0.16);
-}
-.viva i { width: 12px; height: 12px; border-radius: 50%; background: #6EE7A8; animation: blink 1.6s infinite alternate; }
-.viva em { font-style: normal; font-weight: 700; letter-spacing: 0.14em; font-size: 0.88rem; color: #6EE7A8; }
-.viva b { font-size: 1.15rem; color: #FFFFFF; }
-.viva small { font-size: 1rem; color: #9DB8AE; }
-.line { height: 1px; background: linear-gradient(90deg, transparent, #3C6E60, transparent); margin: 8px 0 14px; }
-
-/* Main buttons */
-.stApp button[kind="primary"] { font-weight: 700; color: #2B1505; }
-.stApp button[kind="primary"]:hover { color: #2B1505; filter: brightness(1.08); }
-.stApp [data-testid="stMain"] div:not(.st-key-nav *) > button[kind="primary"] {
-  background: linear-gradient(110deg, #FFB930, #FF7A6B); border: 0; border-radius: 14px; min-height: 48px;
+  padding: 10px 32px; border-radius: 9px; border: 2px solid var(--ink); font-weight: 700; color: var(--ink);
+  background: radial-gradient(circle at 13px 50%, #6B7887 0 3px, transparent 3.6px), radial-gradient(circle at calc(100% - 13px) 50%, #6B7887 0 3px, transparent 3.6px), linear-gradient(#FFE58E, #FFC93C);
+  box-shadow: inset 0 1px 0 #FFFFFF, 0 5px 9px rgba(16, 38, 59, 0.3);
 }
 
-/* Cards */
-.hero {
-  padding: 52px 44px 46px; border-radius: 26px; border: 1px solid #2C5A4E;
-  background: linear-gradient(115deg, rgba(24, 92, 72, 0.75), rgba(24, 58, 48, 0.88) 45%, rgba(110, 52, 40, 0.75));
-}
-.hero h1 {
-  font: 700 clamp(2.2rem, 5vw, 3.2rem)/1.15 "Source Sans", sans-serif; margin: 34px 0 22px; padding: 0;
-  color: #FFF6E3;
-}
-.hero p { font-size: 1.32rem; color: #D3E3DB; margin: 0; max-width: 46em; }
-.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
-.card { padding: 26px 24px; border-radius: 22px; border: 1px solid #23483F; background: rgba(12, 42, 36, 0.88); }
-.card em { font-style: normal; font-weight: 700; letter-spacing: 0.1em; font-size: 0.98rem; color: #FFB930; }
-.card b { display: block; font: 700 2.4rem/1.2 "Space Grotesk", sans-serif; color: #FFFFFF; margin: 12px 0 8px; }
-.card span { font-size: 1.1rem; color: #9DB8AE; }
+/* ---------- Top bar ---------- */
+.brand { display: flex; align-items: center; gap: 11px; white-space: nowrap; }
+.brand i { width: 26px; height: 26px; border-radius: 50%; border: 4px solid #1C232D; background: repeating-conic-gradient(#6B7887 0 5deg, #FFFFFF 5deg 45deg); animation: turn 6s linear infinite; }
+.brand b { font: 700 1.65rem var(--title); color: var(--ink); }
+.brand small { font: 500 1rem var(--title); color: var(--soft); }
+.viva { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 13px; padding: 12px 22px; border-radius: 18px; background: var(--sheet); box-shadow: var(--raised); }
+/* The red rear light of a bike */
+.viva i { width: 15px; height: 15px; border-radius: 50%; background: radial-gradient(circle at 36% 30%, #FFC2B0, #EE2D17 45%, #960F04); box-shadow: 0 0 11px 3px rgba(240, 60, 30, 0.6); animation: blink 1s steps(2) infinite; }
+.viva em { font-style: normal; font-weight: 600; color: var(--soft); }
+.viva b { font-size: 1.12rem; color: var(--ink); }
+.viva small { font-size: 1rem; color: var(--soft); }
+.line { height: 2px; margin: 8px 0 12px; border-radius: 2px; background: rgba(110, 140, 172, 0.45); border-bottom: 1px solid #FFFFFF; }
 
-/* Charts */
-[data-testid="stVegaLiteChart"] {
-  border-radius: 14px; overflow: hidden; box-shadow: 0 0 0 1px #23483F;
+/* ---------- Buttons ---------- */
+.stApp .stButton button { min-height: 48px; border: 0; border-radius: 16px; background: linear-gradient(145deg, #F1F7FC, #D5E1ED); box-shadow: var(--raised); color: var(--ink); }
+.stApp .stButton button p { font-weight: 700; white-space: nowrap; color: inherit; }
+.stApp .stButton button:hover { color: var(--coral); }
+.stApp .stButton button:active { box-shadow: var(--pressed); }
+.stApp button:focus-visible { outline: 3px solid #0B5CAD !important; outline-offset: 2px; }
+/* Main buttons: coral rubber with grip lines on both ends */
+.stApp .stButton button[kind="primary"] {
+  color: #FFFFFF;
+  background:
+    repeating-linear-gradient(90deg, rgba(80, 18, 0, 0.42) 0 3px, transparent 3px 8px) 12px 50% / 24px 50% no-repeat,
+    repeating-linear-gradient(90deg, rgba(80, 18, 0, 0.42) 0 3px, transparent 3px 8px) calc(100% - 12px) 50% / 24px 50% no-repeat,
+    linear-gradient(#EC6A3E, #C8431B 50%, #9E2F0D);
+  box-shadow: inset 0 2px 2px rgba(255, 220, 200, 0.75), inset 0 -3px 5px rgba(80, 18, 0, 0.45), var(--raised);
 }
+.stApp .stButton button[kind="primary"]:hover { color: #FFFFFF; filter: brightness(1.07); }
+.stApp .stButton button[kind="primary"]:active { transform: translateY(2px); box-shadow: inset 0 4px 8px rgba(80, 18, 0, 0.7); }
+.stApp .stButton button:disabled, .stApp .stButton button[kind="primary"]:disabled { background: var(--sheet); color: #55677A; box-shadow: var(--pressed); }
+/* The menu: the open page is pressed into the glass */
+.stApp .st-key-nav .stButton button { min-height: 46px; padding: 4px 8px; }
+.stApp .st-key-nav .stButton button[kind="primary"], .stApp .st-key-nav .stButton button[kind="primary"]:hover { background: var(--sheet); box-shadow: var(--pressed); color: var(--coral); transform: none; }
 
-/* The street picture */
-.street { position: relative; border-radius: 26px; overflow: hidden; border: 1px solid #2C5A4E; }
-.street img { display: block; width: 100%; height: 480px; object-fit: cover; object-position: right bottom; }
-.sky-text { position: absolute; top: 34px; left: 44px; }
+/* ---------- Home ---------- */
+.hero { display: flex; justify-content: space-between; align-items: end; gap: 30px; padding: 12px 4px 4px; }
+.stApp .hero h1 { margin: 16px 0 10px; padding: 0; font: 700 clamp(2.4rem, 5.4vw, 4rem)/1.03 var(--title); letter-spacing: -0.02em; }
+.hero p { margin: 0; max-width: 42em; font-size: 1.22rem; color: var(--soft); }
+
+/* ---------- Handlebar and instruments ---------- */
+.cockpit { position: relative; margin: 6px 0 4px; }
+.cockpit > img { position: absolute; left: -18px; width: calc(100% + 36px); top: 50%; height: 200px; margin-top: -112px; filter: drop-shadow(0 16px 12px rgba(16, 38, 59, 0.35)); }
+.dials { position: relative; display: flex; justify-content: center; align-items: center; gap: 16px; padding: 10px 0 20px; }
+.dial {
+  position: relative; flex: none; width: 172px; height: 172px; border-radius: 50%; color: #FFFFFF; text-align: center;
+  border: 9px solid transparent; font-family: var(--title);
+  background: radial-gradient(circle at 50% 34%, #28405B, #0D1826 72%) padding-box, var(--chrome) border-box;
+  box-shadow: 0 0 0 1px #6E7B89, inset 0 7px 16px rgba(0, 0, 0, 0.75), 0 14px 20px rgba(16, 38, 59, 0.42);
+}
+.dial.big { width: 292px; height: 292px; border-width: 14px; }
+.dial .ticks {
+  position: absolute; inset: 5px; border-radius: 50%;
+  background: repeating-conic-gradient(from -120.6deg, #FFFFFF 0 1.2deg, transparent 1.2deg 12deg), conic-gradient(from -120deg, transparent 180deg, #FF6A3D 180deg 240deg, transparent 240deg);
+  -webkit-mask: conic-gradient(from -121deg, #000 242.5deg, transparent 242.5deg), radial-gradient(circle, transparent 62%, #000 62.6%); mask: conic-gradient(from -121deg, #000 242.5deg, transparent 242.5deg), radial-gradient(circle, transparent 62%, #000 62.6%);
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+}
+.dial i { position: absolute; transform: translate(-50%, -50%); font-style: normal; font-size: 0.78rem; font-weight: 600; color: #E6EFF8; }
+.dial.big i { font-size: 1.05rem; }
+.dial .needle { position: absolute; left: 50%; bottom: 50%; width: 5px; height: 37%; margin-left: -2.5px; background: linear-gradient(90deg, #FF9A70, #F2491A); clip-path: polygon(50% 0, 100% 100%, 0 100%); transform-origin: 50% 100%; animation-duration: 0.9s; animation-timing-function: cubic-bezier(.3, 1.45, .5, 1); }
+.dial.big .needle { width: 9px; margin-left: -4.5px; }
+.dial .hub { position: absolute; left: 50%; top: 50%; width: 15%; height: 15%; border-radius: 50%; transform: translate(-50%, -50%); background: var(--chrome); box-shadow: 0 3px 5px rgba(0, 0, 0, 0.7); }
+.dial b { position: absolute; left: 0; right: 0; bottom: 20%; font-size: 1.15rem; line-height: 1; }
+.dial.big b { bottom: 17%; font-size: 2.5rem; letter-spacing: -0.02em; }
+.dial b small { margin-left: 3px; font-size: 0.85rem; font-weight: 500; }
+.dial span { position: absolute; left: 14%; right: 14%; bottom: 7%; font-size: 0.84rem; line-height: 1.1; color: #C9D8E8; }
+.dial.big span { font-size: 1rem; }
+/* The glass in front of an instrument */
+.dial::after { content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none; background: linear-gradient(155deg, rgba(255, 255, 255, 0.36), rgba(255, 255, 255, 0.04) 40%, transparent 41%); }
+.dial.digital { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 8px; padding: 0 12px; }
+.dial.digital em { font-style: normal; font-weight: 600; font-size: 0.95rem; color: #C9D8E8; }
+.dial.digital b { position: static; padding: 7px 9px; border-radius: 6px; font-size: 1.4rem; color: #0E2410; background: linear-gradient(#B9D69B, #9FC27D); box-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.55); white-space: nowrap; }
+.dial.digital span { position: static; font-size: 0.85rem; }
+
+/* ---------- The street picture, in a frame like a window ---------- */
+.street { position: relative; border-radius: 26px; overflow: hidden; border: 6px solid #FFFFFF; box-shadow: 0 16px 28px rgba(16, 38, 59, 0.3); }
+.street img { display: block; width: 100%; height: 440px; object-fit: cover; object-position: right bottom; }
+.street::after { content: ""; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 5px 16px rgba(16, 38, 59, 0.45); border-radius: 20px; }
+.sky-text { position: absolute; top: 26px; left: 36px; }
 .sky-text.light { color: #FFFFFF; }
-.sky-text.dark { color: #12304A; }
-.sky-text .brand { display: block; font: 700 1.4rem "Space Grotesk", sans-serif; }
-.when { font-size: 1.4rem; font-weight: 600; margin-top: 8px; }
-.count { font: 700 6.6rem/1 "Space Grotesk", sans-serif; letter-spacing: -0.04em; }
+.sky-text.dark { color: #0F2A42; }
+.sky-text .brand { display: block; font: 700 1.4rem var(--title); color: inherit; }
+.when { font-size: 1.4rem; font-weight: 600; margin-top: 6px; }
+.count { font: 700 6.2rem/1 var(--title); letter-spacing: -0.04em; }
 .count span { font-size: 1.6rem; font-weight: 600; letter-spacing: 0; margin-left: 12px; }
 .compare { font-size: 1.15rem; font-weight: 600; margin-top: 6px; }
 
-/* The game */
-.question { font: 600 1.6rem/1.35 "Space Grotesk", sans-serif; max-width: 34em; }
-.result { margin: 0.6rem 0; }
-.result .name { display: flex; justify-content: space-between; font-weight: 600; }
-.result .bar { height: 26px; border-radius: 0 4px 4px 0; min-width: 3px; }
+/* ---------- The game ---------- */
+.question { max-width: 34em; font: 600 1.6rem/1.35 var(--title); color: var(--ink); }
+.result { margin: 0.7rem 0; }
+.result .name { display: flex; justify-content: space-between; font-weight: 600; color: var(--ink); }
+.result .track { padding: 5px; border-radius: 99px; background: var(--sheet); box-shadow: var(--pressed); }
+.result .bar { height: 20px; min-width: 20px; border-radius: 99px; box-shadow: inset 0 3px 3px rgba(255, 255, 255, 0.45), 0 2px 4px rgba(16, 38, 59, 0.35); animation: grow 0.9s ease-out; }
+
+/* ---------- Streamlit parts ---------- */
+[data-testid="stMetric"] { border: 0 !important; border-radius: 22px; background: var(--sheet); box-shadow: var(--raised); }
+[data-testid="stMetricValue"] { font-family: var(--title); font-weight: 700; }
+[data-testid="stVegaLiteChart"], [data-testid="stImage"] { border-radius: 20px; overflow: hidden; background: #F4F8FC; box-shadow: 0 0 0 6px var(--sheet), var(--raised); }
+[data-testid="stDataFrame"] { border: 0 !important; border-radius: 12px; overflow: hidden; box-shadow: 0 0 0 6px var(--sheet), var(--raised); }
+[data-testid="stCode"] { border-radius: 16px; background: #0F1D2C; box-shadow: inset 0 4px 10px #000000, 0 1px 0 #FFFFFF; }
+[data-testid="stCode"] pre { background: transparent; }
+[data-testid="stCode"] code, [data-testid="stCode"] code span { color: #D8EBFA !important; }
+[data-testid="stCode"] code .token:is(.keyword, .boolean, .function, .class-name) { color: #FFB08A !important; }
+[data-testid="stCode"] code .token:is(.string, .triple-quoted-string, .number) { color: #B4E39A !important; }
+[data-testid="stCode"] code .token.comment { color: #A9BED2 !important; }
+.stApp .stSelectbox [role="group"], .stApp [data-baseweb="select"] > div { min-height: 48px; border: 0 !important; border-radius: 15px; background: var(--sheet) !important; box-shadow: var(--pressed); }
+[data-testid="stWidgetLabel"] p { font-weight: 600; }
+/* The slider moves a small bicycle wheel on a road */
+.stApp .stSlider label { margin-bottom: 14px; }
+.stApp .stSlider [data-rac][role="group"] { background: linear-gradient(transparent 38%, #596B7E 38% 62%, transparent 62%); border-radius: 4px; }
+.stApp .stSlider [data-rac]:has(> div > input[type="range"]) {
+  width: 32px; height: 32px; border-radius: 50%; border: 5px solid #1C232D;
+  background: radial-gradient(circle, #F0603A 0 17%, transparent 18%), repeating-conic-gradient(#6B7887 0 6deg, #FFFFFF 6deg 45deg); box-shadow: 0 5px 7px rgba(16, 38, 59, 0.45);
+}
+.stApp .stSlider [data-testid="stSliderThumbValue"] { margin-bottom: 14px; font-weight: 700; color: var(--coral); }
+.stTabs [role="tablist"] { gap: 9px; padding: 8px; border-radius: 20px; background: var(--sheet); box-shadow: var(--raised); flex-wrap: wrap; }
+.stTabs [role="tab"] { padding: 9px 15px; border-radius: 14px; font-weight: 600; color: var(--soft); }
+.stTabs [role="tab"][aria-selected="true"] { color: var(--coral); box-shadow: var(--pressed); }
+.stTabs [data-baseweb="tab-highlight"], .stTabs [data-baseweb="tab-border"] { display: none; }
+[data-testid="stExpander"] details { border: 0; border-radius: 18px; background: var(--sheet); box-shadow: var(--raised); }
+[data-testid="stExpander"] summary:hover { color: var(--coral); }
+[data-testid="stAlertContainer"] { border-radius: 16px; background: #F8FBFD; color: var(--ink); border-left: 7px solid var(--coral); }
 
 @keyframes turn { to { transform: rotate(360deg); } }
-@keyframes blink { from { opacity: 0.35; } to { opacity: 1; } }
-@keyframes float { from { transform: translateY(-14px); } to { transform: translateY(18px); } }
-@keyframes typing { from { width: 0; } }
+@keyframes blink { 50% { opacity: 0.35; } }
+@keyframes grow { from { width: 20px; } }
 
-/* Stop movement for people who turned animations off */
+/* No movement for people who turned animations off */
 @media (prefers-reduced-motion: reduce) {
-  .ring, .dot, .typing, .viva i { animation: none !important; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
-/* Tablets and phones */
-@media (max-width: 900px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+/* ---------- Tablets and phones ---------- */
+@media (max-width: 1080px) {
+  .dials { flex-wrap: wrap; }
+  .dial.big { order: -1; margin: 0 20%; }
+  .cockpit > img { top: 158px; }
+}
 @media (max-width: 640px) {
-  .cards { grid-template-columns: 1fr; }
-  .hero { padding: 30px 22px; }
+  .block-container { margin: 10px 8px 30px; padding: 24px 16px 30px; border-radius: 24px; }
+  .road { width: calc(100% + 32px); margin: 0 -16px 18px; height: 130px; }
   .brand { flex-wrap: wrap; }
-  .street img { height: 440px; }
-  .sky-text { top: 22px; left: 20px; }
-  .count { font-size: 4.4rem; }
+  .dials { gap: 12px; }
+  .dial { width: 142px; height: 142px; }
+  .dial.big { width: 262px; height: 262px; margin: 0; }
+  .cockpit > img { height: 130px; margin-top: -72px; }
+  .street img { height: 410px; }
+  .sky-text { top: 20px; left: 18px; }
+  .count { font-size: 4.2rem; }
   .count span { display: block; font-size: 1.15rem; margin: 0; }
-  .tagline, .welcome-to { font-size: 1.25rem; }
-  .typing { font-size: 0.95rem; }
+  .tagline, .welcome-to { font-size: 1.2rem; }
 }
