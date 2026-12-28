@@ -119,4 +119,5 @@ Run from the project folder, in this order:
 | `src/performance_page.py` | Model Performance page of the dashboard |
 | `src/viva_choices.py` | What we used, why, and why not another option |
 | `src/viva_page.py` | Viva page: code and live demos |
+| `src/viva_class.py` | Class questions for the viva page |
 | `app.py` | Streamlit dashboard |
