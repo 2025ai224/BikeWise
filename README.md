@@ -34,6 +34,7 @@ UCI Bike Sharing Dataset, hourly file `hour.csv`.
 - Loss: `MSELoss`, because the model predicts a number
 - Optimizer: Adam
 - Batch size: 64
+- Weights and biases: 897 (12 x 64 + 64 in the first layer, 64 + 1 in the second)
 
 ## Hyperparameter Tuning
 
