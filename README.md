@@ -4,7 +4,14 @@ BikeWise predicts how many bikes will be rented in one hour, using the weather a
 A PyTorch neural network is trained on the data, Optuna finds good hyperparameters, and MLflow (on Databricks) keeps every run and the final model.
 
 **Live app:** https://bikewise-demand.streamlit.app/
+## Group Members
 
+| Name | Roll number |
+|---|---|
+| Abdullah Abuzar | 2025-AI-224 |
+| Muhammad Abdullah | 2025-AI-210 |
+| Muhammed Hamza | 2025-AI-231 |
+| Talha Irshad | 2025-AI-229 |
 ## Dataset
 
 UCI Bike Sharing Dataset, hourly file `hour.csv`.
